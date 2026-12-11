@@ -1,0 +1,16 @@
+{
+  "site": "bhuwanaubudhotel",
+  "originalUrl": "https://bhuwanaubudhotel.com",
+  "originalDomain": "bhuwanaubudhotel.com",
+  "siteType": "single-page",
+  "industry": "hotel / holistic retreat, Ubud",
+  "fonts": { "logoFont": "Playfair Display", "allowed": ["Playfair Display", "Playfair Display SC"], "maxFamilies": 2 },
+  "colours": { "brand": ["#00486c", "#a07215"], "maxBrandColours": 2 },
+  "header": { "behaviour": "sticky", "navMinPx": 16 },
+  "layout": { "maxSideMarginPx": 64, "maxSectionPaddingPx": 96, "maxFooterVh": 0.4, "footerFitsWithLastSection": true, "sectionsFitOneScreen": "single-page", "exemptSelectors": [] },
+  "content": { "copy": "short", "allowEyebrows": false, "allowNumberLabels": false },
+  "motion": { "scrollAnimations": "rich", "allowPinnedSections": false, "allowCursorEffects": false, "heroVideoControls": false },
+  "images": { "allowGeneratedImages": false },
+  "design": { "primary": "Luxury Editorial", "supporting": ["Liquid Glass UI", "Frosted Glass UI"], "layout": ["Bento Grid", "Split-Screen Layout", "One-Page Scrolling Design"], "interaction": ["Liquid Distortion Effects", "WebGL / Shader-Based Design", "Scroll-Triggered Animation Design", "Micro-interaction-Driven UI"] },
+  "notes": ["User asked explicitly for image flip animations, liquid distortion, 3D and interactive motion."]
+}

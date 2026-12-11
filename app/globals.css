@@ -1,0 +1,171 @@
+@import "tailwindcss";
+
+:root {
+  --blue: #00486c;
+  --blue-deep: #002b41;
+  --gold: #a07215;
+  --gold-soft: #c9a04a;
+  --cream: #f5efe4;
+  --ivory: #fbf8f2;
+  --ink: #12222c;
+  --header-h: 76px;
+  --header-offset: var(--header-h);
+  --gutter: clamp(16px, 3.4vw, 48px);
+  --max: 1440px;
+  --section-y: clamp(28px, 3.4vw, 52px);
+  --gap: clamp(12px, 1.4vw, 20px);
+  --nav-size: 17px;
+  --footer-h: 260px;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@theme inline {
+  --font-serif: var(--font-serif);
+  --font-sc: var(--font-sc);
+}
+
+* { box-sizing: border-box; }
+html {
+  scroll-padding-top: var(--header-offset);
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  margin: 0;
+  background: var(--ivory);
+  color: var(--ink);
+  font-family: var(--font-serif), "Playfair Display", Georgia, serif;
+  font-size: 17px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+img { display: block; max-width: 100%; }
+@layer base {
+  a { color: inherit; text-decoration: none; }
+  button { font: inherit; color: inherit; cursor: pointer; }
+}
+::selection { background: var(--gold); color: #fff; }
+
+.sc { font-family: var(--font-sc), var(--font-serif), serif; letter-spacing: 0.02em; }
+.wrap { width: 100%; max-width: var(--max); margin-inline: auto; padding-inline: var(--gutter); }
+
+/* ---------- section frames: one screen each ---------- */
+main > section[id] { position: relative; overflow: clip; scroll-margin-top: var(--header-offset); }
+.frame {
+  min-height: calc(100svh - var(--header-offset));
+  padding-block: var(--section-y);
+  display: grid;
+  grid-template-rows: minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr);
+}
+@media (min-width: 1024px) and (min-height: 640px) {
+  .frame { height: calc(100svh - var(--header-offset)); }
+  main > section.last-frame { height: calc(100svh - var(--header-offset) - var(--footer-h)); min-height: 0; }
+}
+
+/* ---------- header ---------- */
+.site-header {
+  position: sticky; top: 0; z-index: 50; height: var(--header-h);
+  background: var(--ivory);
+  border-bottom: 1px solid #e4ddd0;
+  isolation: isolate;
+}
+.nav-link {
+  font-size: var(--nav-size); position: relative; color: var(--blue); padding-block: 4px;
+}
+.nav-link::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: var(--gold);
+  transform: scaleX(0); transform-origin: right; transition: transform .5s var(--ease);
+}
+.nav-link:hover::after, .nav-link.active::after { transform: scaleX(1); transform-origin: left; }
+.nav-link.active { color: var(--gold); }
+
+@layer components {
+/* ---------- buttons ---------- */
+.btn {
+  display: inline-flex; align-items: center; gap: .6em; padding: .85em 1.6em; border-radius: 999px;
+  font-size: 16px; letter-spacing: .02em; transition: transform .4s var(--ease), background .4s, color .4s, box-shadow .4s;
+  white-space: nowrap;
+}
+.btn:hover { transform: translateY(-2px); }
+.btn-gold { background: var(--gold); color: #fff; box-shadow: 0 10px 30px -12px rgba(160,114,21,.8); }
+.btn-gold:hover { background: #8a610f; }
+.btn-ghost { border: 1px solid currentColor; }
+.btn-ghost:hover { background: var(--blue); color: #fff; border-color: var(--blue); }
+
+/* ---------- liquid glass ---------- */
+.glass {
+  background: linear-gradient(135deg, rgba(0,58,87,.72), rgba(0,36,54,.6));
+  border: 1px solid rgba(255,255,255,.35);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.45), 0 30px 60px -30px rgba(0,30,45,.55);
+}
+.glass-dark {
+  background: linear-gradient(135deg, rgba(0,72,108,.55), rgba(0,43,65,.35));
+  border: 1px solid rgba(255,255,255,.18);
+}
+
+.glass-lite {
+  background: linear-gradient(135deg, rgba(0,43,65,.55), rgba(0,43,65,.3));
+  border: 1px solid rgba(255,255,255,.28);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.25);
+}
+.marquee > div { will-change: transform; }
+
+/* ---------- flip cards ---------- */
+.flip { perspective: 1400px; }
+.flip-inner {
+  position: relative; width: 100%; height: 100%; transform-style: preserve-3d;
+  transition: transform 1s var(--ease);
+}
+.flip:hover .flip-inner, .flip:focus-within .flip-inner, .flip.is-flipped .flip-inner { transform: rotateY(180deg); }
+.flip-face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; overflow: hidden; border-radius: inherit; }
+.flip-back { transform: rotateY(180deg); }
+
+/* ---------- liquid hover (SVG displacement) ---------- */
+.liquid img { transition: transform 1.2s var(--ease); }
+.liquid:hover img { filter: url(#liquid); transform: scale(1.06); }
+
+}
+.img-cover { width: 100%; height: 100%; object-fit: cover; }
+
+/* ---------- reveal base (final layout reserved) ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .liquid:hover img { filter: none; }
+}
+
+@media (max-width: 1023px) {
+  :root { --header-h: 64px; }
+}
+
+@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.marquee > div { height: 100%; }
+
+/* ---------- hero variants ---------- */
+.ring-card {
+  width: var(--pw); height: calc(var(--pw) * 1.28);
+  left: calc(var(--pw) / -2); top: calc(var(--pw) * -0.64);
+  transform-style: preserve-3d;
+}
+.ring-in {
+  box-shadow: 0 40px 80px -30px rgba(0,0,0,.6);
+  outline: 1px solid rgba(255,255,255,.25); outline-offset: -1px;
+  animation: ringIn 1.2s cubic-bezier(.22,1,.36,1) both;
+}
+@keyframes ringIn {
+  from { opacity: 0; transform: translateZ(-420px) rotateY(-70deg) scale(.8); }
+  to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) { .ring-in { animation: none; } }
+.depth-card {
+  width: clamp(180px, 22vw, 340px); aspect-ratio: 3 / 2;
+  left: calc(clamp(180px, 22vw, 340px) / -2); top: calc(clamp(180px, 22vw, 340px) / -3);
+  box-shadow: 0 30px 60px -25px rgba(0,0,0,.7);
+  outline: 1px solid rgba(255,255,255,.2); outline-offset: -1px;
+  will-change: transform, opacity;
+}
+
+/* background crossfade: newest layer fades in over the previous one */
+.xfade-in { animation: xfadeIn 1.4s cubic-bezier(.22,1,.36,1) both; }
+@keyframes xfadeIn { from { opacity: 0; } to { opacity: 1; } }
